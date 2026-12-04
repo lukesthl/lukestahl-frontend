@@ -14,6 +14,9 @@ const nextConfig = {
 		optimizeCss: true,
 	},
 	images: {
+		qualities: [30, 40, 75],
+		// project markdown sizes images with ?width=&height= query params
+		localPatterns: [{ pathname: "/**" }],
 		remotePatterns: [
 			{
 				hostname: "lukesthl.github.io",

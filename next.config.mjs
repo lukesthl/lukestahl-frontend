@@ -25,6 +25,11 @@ const nextConfig = {
 		],
 	},
 	staticPageGenerationTimeout: 1000,
+	// public/ is served by the CDN; services read it only at build time, but the
+	// tracer would otherwise bundle all photos (~300 MB) into every function
+	outputFileTracingExcludes: {
+		"*": ["public/**/*"],
+	},
 	productionBrowserSourceMaps: process.env.ANALYZE === "true",
 	async redirects() {
 		return [

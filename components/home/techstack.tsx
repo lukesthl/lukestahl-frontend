@@ -108,7 +108,7 @@ export const TechStack = () => (
 						})}
 						alt={stackItem.name}
 					/>
-					<Tooltip place="top" content={stackItem.name} anchorId={`stack-tooltip-${stackItem.key}`} />
+					<Tooltip place="top" content={stackItem.name} anchorSelect={`#stack-tooltip-${stackItem.key}`} />
 				</div>
 			))}
 		</div>

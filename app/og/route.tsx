@@ -1,9 +1,8 @@
 import { ImageResponse } from "next/og";
-import process from "process";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const runtime = "edge";
-
-const font = fetch(new URL("./fonts/Inter-Medium.ttf", import.meta.url)).then(res => res.arrayBuffer());
+const font = readFile(join(process.cwd(), "app/og/fonts/Inter-Medium.ttf"));
 
 export async function GET(req: Request) {
 	const fontData = await font;
